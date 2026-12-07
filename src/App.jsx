@@ -1,6 +1,15 @@
 import { profile, projects } from './data/projects'
 import './index.css'
 
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`
+
+function resolveScreenshotUrl(image) {
+  const clean = String(image || '').replace(/^\/+/, '').replace(/^screenshots\//, '')
+  return `${baseUrl}screenshots/${clean}`
+}
+
 export default function App() {
   return (
     <div className="page">
@@ -32,7 +41,7 @@ export default function App() {
               <div className="thumb-wrap">
                 {item.image ? (
                   <img
-                    src={`/screenshots/${item.image}`}
+                    src={resolveScreenshotUrl(item.image)}
                     alt={`${item.title} 스크린샷`}
                     className="thumb"
                     loading="lazy"
